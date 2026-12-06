@@ -50,7 +50,14 @@
     overflow-wrap: anywhere;
   }
   .logo.named { border-style: solid; }
-  .logo small { display: block; font-size: .5em; letter-spacing: .35em; margin-top: 4px; color: var(--accent); }
+  .logo[hidden] { display: none; }
+  .badge { width: 150px; height: 150px; display: block; margin: 0 auto; }
+  .qr-wrap { position: relative; width: min(100%, 240px); margin: 0 auto; }
+  .qr-wrap .qr-badge {
+    position: absolute; left: 50%; top: 50%;
+    width: 26%; height: auto; transform: translate(-50%, -50%);
+    background: #fff; border-radius: 50%; padding: 3px;
+  }
   .bizname {
     text-align: center;
     font-weight: 600;
@@ -135,7 +142,8 @@
 </head>
 <body>
 <header>
-  <div class="logo named" id="logo">Vandelay<small>Industries</small></div>
+  <img class="badge" id="badge" src="vandelay-logo.svg?v=3" alt="Vandelay Industries">
+  <div class="logo named" id="logo" hidden></div>
 </header>
 <div class="bizname" id="bizname">Vandelay Industries</div>
 
@@ -159,7 +167,10 @@
   </button>
   <div class="qr" id="qr">
     <span class="sample">Sample</span>
-    <img src="sample-qr.png" alt="Sample Vandelay Industries QR code. Yours will open your Google review page.">
+    <div class="qr-wrap">
+      <img src="sample-qr.png?v=3" alt="Sample QR code. Yours will open your Google review page.">
+      <img class="qr-badge" src="vandelay-logo.svg?v=3" alt="">
+    </div>
     <p>Customers scan it with their phone camera, right on the spot.</p>
   </div>
 </main>
@@ -180,6 +191,9 @@
 
   if (params.get("biz")) {
     const logo = document.getElementById("logo");
+    document.getElementById("badge").remove();
+    document.querySelector(".qr-badge").remove();
+    logo.hidden = false;
     logo.textContent = BIZ;
   }
   document.title = BIZ + " Reviews";
