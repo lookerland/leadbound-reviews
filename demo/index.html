@@ -212,7 +212,7 @@
   // Only accept real Google review links, so this page can't be used to send other links.
   const rawLink = clean(params.get("link"), 200);
   const REVIEW_LINK = /^https:\/\/(g\.page\/r\/|search\.google\.com\/local\/writereview|www\.google\.com\/maps\/|maps\.app\.goo\.gl\/)/.test(rawLink)
-    ? rawLink : "[Your Google review link]";
+    ? rawLink : "https://g.page/r/CVandelayArt1989EBM/review";
 
   if (params.get("biz")) {
     const logo = document.getElementById("logo");
