@@ -50,6 +50,7 @@
     overflow-wrap: anywhere;
   }
   .logo.named { border-style: solid; }
+  .logo small { display: block; font-size: .5em; letter-spacing: .35em; margin-top: 4px; color: var(--accent); }
   .bizname {
     text-align: center;
     font-weight: 600;
@@ -134,9 +135,9 @@
 </head>
 <body>
 <header>
-  <div class="logo" id="logo">Your logo</div>
+  <div class="logo named" id="logo">Vandelay<small>Industries</small></div>
 </header>
-<div class="bizname" id="bizname">[Your Business Name]</div>
+<div class="bizname" id="bizname">Vandelay Industries</div>
 
 <main>
   <p class="hint">Ask a happy customer for a Google review.</p>
@@ -170,8 +171,8 @@
   // /demo/?biz=Acme%20Epoxy%20Floors&owner=Mike
   const params = new URLSearchParams(location.search);
   const clean = (v, max) => (v || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, max);
-  const BIZ = clean(params.get("biz"), 60) || "[Your Business Name]";
-  const OWNER = clean(params.get("owner"), 30) || "Your Name";
+  const BIZ = clean(params.get("biz"), 60) || "Vandelay Industries";
+  const OWNER = clean(params.get("owner"), 30) || "Art";
   // Only accept real Google review links, so this page can't be used to send other links.
   const rawLink = clean(params.get("link"), 200);
   const REVIEW_LINK = /^https:\/\/(g\.page\/r\/|search\.google\.com\/local\/writereview|www\.google\.com\/maps\/|maps\.app\.goo\.gl\/)/.test(rawLink)
@@ -180,9 +181,8 @@
   if (params.get("biz")) {
     const logo = document.getElementById("logo");
     logo.textContent = BIZ;
-    logo.classList.add("named");
-    document.title = BIZ + " Reviews";
   }
+  document.title = BIZ + " Reviews";
   document.getElementById("bizname").textContent = BIZ;
 
   const first = document.getElementById("first");
