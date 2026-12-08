@@ -107,6 +107,10 @@
     transition: transform .08s ease, box-shadow .08s ease;
   }
   .btn:active { transform: translateY(2px); box-shadow: 0 1px 4px rgba(22, 38, 74, .2); }
+  /* Tap feedback for phones: the button turns navy for a moment before the app opens. */
+  .btn.pressed { background: var(--dark); color: #fff; transform: scale(.97); box-shadow: 0 1px 4px rgba(22, 38, 74, .2); }
+  .btn.pressed .ico { background: var(--accent); color: var(--dark); }
+  .btn.pressed .go { opacity: .8; color: var(--accent); }
   .btn .ico {
     display: grid;
     place-items: center;
@@ -249,20 +253,38 @@
   }
 
   // iOS uses "sms:&body=", Android uses "sms:?body=". "sms:?&body=" works on both.
+  // Flash the button navy, pause briefly so the tap is easy to see, then run the action.
+  const PAUSE = 450;
+  function press(btn, action) {
+    btn.classList.add("pressed");
+    setTimeout(() => {
+      action();
+      setTimeout(() => btn.classList.remove("pressed"), 600);
+    }, PAUSE);
+  }
+
   document.getElementById("sendText").addEventListener("click", (e) => {
     e.preventDefault();
-    location.href = "sms:?&body=" + encodeURIComponent(textBody());
+    press(e.currentTarget, () => {
+      location.href = "sms:?&body=" + encodeURIComponent(textBody());
+    });
   });
 
   document.getElementById("sendEmail").addEventListener("click", (e) => {
     e.preventDefault();
-    location.href = "mailto:?subject=" + encodeURIComponent("Would you leave us a quick review?") +
-      "&body=" + encodeURIComponent(emailBody());
+    press(e.currentTarget, () => {
+      location.href = "mailto:?subject=" + encodeURIComponent("Would you leave us a quick review?") +
+        "&body=" + encodeURIComponent(emailBody());
+    });
   });
+  // Coming back from Messages or Mail, make sure no button is left navy.
+  window.addEventListener("pageshow", () => document.querySelectorAll(".btn.pressed").forEach((b) => b.classList.remove("pressed")));
 
   const qrBtn = document.getElementById("showQr");
   const qr = document.getElementById("qr");
   qrBtn.addEventListener("click", () => {
+    qrBtn.classList.add("pressed");
+    setTimeout(() => qrBtn.classList.remove("pressed"), PAUSE);
     const open = qr.classList.toggle("open");
     qrBtn.setAttribute("aria-expanded", open);
     if (open) qr.scrollIntoView({ behavior: "smooth", block: "center" });
